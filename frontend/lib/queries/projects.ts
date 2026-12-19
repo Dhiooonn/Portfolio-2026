@@ -31,6 +31,22 @@ export const projectBySlugQuery = defineQuery(`
     github,
     demo,
     gallery,
+    problem {
+      title,
+      description,
+      descriptionLeft,
+      descriptionRight
+    },
+    goals {
+      title,
+      description,
+      descriptionLeft,
+      descriptionRight,
+      images[] {
+        ...,
+        caption
+      }
+    },
     featured,
     category,
     year

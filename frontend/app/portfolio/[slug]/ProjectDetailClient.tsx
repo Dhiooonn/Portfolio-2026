@@ -7,6 +7,26 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { urlFor } from "@/lib/sanity";
+import type { SanityImageSource } from "@sanity/image-url";
+
+interface ProblemSection {
+  title?: string;
+  description?: string;
+  descriptionLeft?: string;
+  descriptionRight?: string;
+}
+
+type GoalsImage = SanityImageSource & {
+  caption?: string;
+};
+
+interface GoalsSection {
+  title?: string;
+  description?: string;
+  descriptionLeft?: string;
+  descriptionRight?: string;
+  images?: GoalsImage[];
+}
 
 interface Project {
   _id: string;
@@ -15,13 +35,15 @@ interface Project {
   category?: string;
   year?: string;
   description?: string;
-  thumbnail?: any;
+  thumbnail?: SanityImageSource;
   coverType?: string;
   videoUrl?: string;
   techStack?: string[];
   github?: string;
   demo?: string;
-  gallery?: any[];
+  gallery?: SanityImageSource[];
+  problem?: ProblemSection;
+  goals?: GoalsSection;
 }
 
 interface ProjectDetailClientProps {
@@ -29,6 +51,35 @@ interface ProjectDetailClientProps {
 }
 
 export default function ProjectDetailClient({ project }: ProjectDetailClientProps) {
+  const problemTitle = project.problem?.title || "Problem";
+  const problemDescription =
+    project.problem?.description ||
+    [project.problem?.descriptionLeft, project.problem?.descriptionRight]
+      .filter(Boolean)
+      .join("\n\n") ||
+    "Jelaskan inti permasalahan, tantangan pengguna, atau kendala desain yang ditemukan pada project ini melalui Sanity Studio.";
+
+  const goalsTitle = project.goals?.title || "Goals";
+  const goalsDescription =
+    project.goals?.description ||
+    [project.goals?.descriptionLeft, project.goals?.descriptionRight]
+      .filter(Boolean)
+      .join("\n\n") ||
+    "Tambahkan rincian tujuan utama, strategi desain, serta hasil yang ingin dicapai pada project ini melalui Sanity Studio.";
+
+  const goalsPhotos = Array.from({ length: 3 }).map((_, idx) => {
+    const img = project.goals?.images?.[idx];
+    const hasAsset =
+      typeof img === "object" && img !== null && "asset" in img && Boolean(img.asset);
+    const caption =
+      typeof img === "object" && img !== null && "caption" in img
+        ? img.caption
+        : undefined;
+    return {
+      url: hasAsset ? urlFor(img).url() : null,
+      caption,
+    };
+  });
   // Animation variants
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -52,7 +103,9 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
 
   const galleryItems = Array.from({ length: 3 }).map((_, idx) => {
     const item = rawGallery[idx];
-    const itemUrl = item?.asset ? urlFor(item).url() : null;
+    const hasAsset =
+      typeof item === "object" && item !== null && "asset" in item && Boolean(item.asset);
+    const itemUrl = hasAsset ? urlFor(item).url() : null;
 
     // First card can be the cover video if coverType === "video"
     const isVideo = idx === 0 && project.coverType === "video" && !!project.videoUrl;
@@ -74,7 +127,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
       <Container>
         {/* Subheading & Title */}
         <div className="mb-12">
-          <Badge className="mb-6">Portfolio</Badge>
+          <Badge className="mb-6">Project</Badge>
           <h1 className="text-hero font-mori font-medium tracking-tight text-text-primary leading-[0.9] -ml-1">
             {project.title}
           </h1>
@@ -159,7 +212,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
           {galleryItems.map((item) => (
             <motion.div key={item.id} variants={itemVariants} className="flex flex-col">
               {/* Instagram Feed Card Box (4:5 Aspect Ratio, No Border) */}
-              <div className="relative w-full aspect-[4/5] bg-card-bg rounded-lg overflow-hidden group cursor-pointer">
+              <div className="relative w-full aspect-[4/5] bg-card-bg overflow-hidden group cursor-pointer">
                 {item.isVideo && item.videoUrl ? (
                   <video
                     src={item.videoUrl}
@@ -188,6 +241,130 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
           ))}
         </motion.div>
       </Container>
+
+      {/* Problem Section (Title & Description stacked on the right) */}
+      <section className="py-24">
+        <Container>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as const }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start font-mori"
+          >
+            <div className="hidden lg:block lg:col-span-7" />
+            <div className="lg:col-span-5 flex flex-col">
+              <h2 className="text-section-title font-mori font-medium tracking-tight text-text-primary leading-[1.08] mb-8">
+                {problemTitle}
+              </h2>
+              <p className="text-sm md:text-body text-text-secondary leading-relaxed whitespace-pre-line">
+                {problemDescription}
+              </p>
+            </div>
+          </motion.div>
+        </Container>
+      </section>
+
+      {/* Goals Section (Left 7 cols 2+1 images, Right sticky 5 cols title + single description) */}
+      <section className="py-24">
+        <Container>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start font-mori">
+            {/* Left Side: 2 Top Portrait + 1 Bottom Wide */}
+            <div className="lg:col-span-7 grid grid-cols-2 gap-6 lg:gap-8 items-start">
+              {/* Top Left Image */}
+              <div>
+                <div className="relative w-full aspect-[4/5] bg-card-bg overflow-hidden group">
+                  {goalsPhotos[0].url ? (
+                    <Image
+                      src={goalsPhotos[0].url}
+                      alt={
+                        goalsPhotos[0].caption ||
+                        `${project.title} - ${goalsTitle} 1`
+                      }
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 29vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-border-brand/10 flex items-center justify-center text-text-secondary/60 text-xs select-none">
+                      No Image
+                    </div>
+                  )}
+                </div>
+                {goalsPhotos[0].caption && (
+                  <p className="text-[11px] text-text-secondary mt-2 leading-snug">
+                    {goalsPhotos[0].caption}
+                  </p>
+                )}
+              </div>
+
+              {/* Top Right Image */}
+              <div>
+                <div className="relative w-full aspect-[4/5] bg-card-bg overflow-hidden group">
+                  {goalsPhotos[1].url ? (
+                    <Image
+                      src={goalsPhotos[1].url}
+                      alt={
+                        goalsPhotos[1].caption ||
+                        `${project.title} - ${goalsTitle} 2`
+                      }
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 29vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-border-brand/10 flex items-center justify-center text-text-secondary/60 text-xs select-none">
+                      No Image
+                    </div>
+                  )}
+                </div>
+                {goalsPhotos[1].caption && (
+                  <p className="text-[11px] text-text-secondary mt-2 leading-snug">
+                    {goalsPhotos[1].caption}
+                  </p>
+                )}
+              </div>
+
+              {/* Bottom Wide Image (spans 2 columns) */}
+              <div className="col-span-2">
+                <div className="relative w-full aspect-[16/9] bg-card-bg overflow-hidden group">
+                  {goalsPhotos[2].url ? (
+                    <Image
+                      src={goalsPhotos[2].url}
+                      alt={
+                        goalsPhotos[2].caption ||
+                        `${project.title} - ${goalsTitle} 3`
+                      }
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-border-brand/10 flex items-center justify-center text-text-secondary/60 text-xs select-none">
+                      No Image
+                    </div>
+                  )}
+                </div>
+                {goalsPhotos[2].caption && (
+                  <p className="text-[11px] text-text-secondary mt-2 leading-snug">
+                    {goalsPhotos[2].caption}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {/* Right Side: Title + Stacked Description (lg:col-span-5, sticky on scroll) */}
+            <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col">
+              <h2 className="text-section-title font-mori font-medium tracking-tight text-text-primary leading-[1.08] mb-8">
+                {goalsTitle}
+              </h2>
+              <p className="text-sm md:text-body text-text-secondary leading-relaxed whitespace-pre-line">
+                {goalsDescription}
+              </p>
+            </div>
+          </div>
+        </Container>
+      </section>
     </div>
   );
 }

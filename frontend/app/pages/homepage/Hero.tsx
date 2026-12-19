@@ -62,10 +62,10 @@ export default function Hero() {
               className="text-hero font-mori font-medium tracking-tight text-text-primary leading-[0.9] flex flex-col"
             >
               <span>
-                FRONTEND <br className="block md:hidden" /> DEVELOPER
+                UI/UX <br /> DESIGNER &
               </span>
               <span>
-                UI/UX <br /> DESIGNER
+                FRONTEND <br /> DEVELOPER
               </span>
             </motion.h1>
           </div>
@@ -75,7 +75,7 @@ export default function Hero() {
             {/* Profile Image with reveal effect */}
             <motion.div
               variants={imageVariants}
-              className="relative w-full aspect-square bg-card-bg rounded-image overflow-hidden shadow-sm"
+              className="relative w-full aspect-square bg-card-bg overflow-hidden shadow-sm"
             >
               <Image
                 src="/images/dhion-hero.webp"
@@ -84,7 +84,7 @@ export default function Hero() {
                 priority
                 quality={90}
                 sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover hover:scale-105 transition-transform duration-700 rounded-lg"
+                className="object-cover hover:scale-105 transition-transform duration-700"
               />
             </motion.div>
 
@@ -93,7 +93,7 @@ export default function Hero() {
               variants={textVariants}
               className="text-card-title font-mori font-normal text-text-primary leading-snug tracking-tight"
             >
-              I'm <span className="font-bold">Dhion</span>, a UI/UX Designer &
+              I&apos;m <span className="font-bold">Dhion</span>, a UI/UX Designer &amp;
               Frontend Developer who transforms ideas into intuitive and
               impactful digital experiences.
             </motion.p>

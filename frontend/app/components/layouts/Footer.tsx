@@ -12,10 +12,8 @@ export default function Footer() {
 
   const navLinks = [
     { name: "Personal", href: isHomepage ? "#personal" : "/#personal" },
-    { name: "About Us", href: isHomepage ? "#about" : "/#about" },
-    { name: "Services", href: isHomepage ? "#services" : "/#services" },
-    { name: "Experience", href: isHomepage ? "#experience" : "/#experience" },
-    { name: "Portfolio", href: "/portfolio" },
+    { name: "Experience", href: "/experience" },
+    { name: "Project", href: "/portfolio" },
   ];
 
   return (
@@ -24,7 +22,7 @@ export default function Footer() {
         {/* Top Section — Headline & CTA */}
         <div className="flex flex-row items-start justify-between gap-8 mb-16">
           <h2 className="text-[40px] md:text-[64px] font-mori font-medium tracking-tight text-white-brand leading-[1.1]">
-            Let's Connect <br /> There
+            Let&apos;s Connect <br /> There
           </h2>
           <div>
             <Button
@@ -52,7 +50,7 @@ export default function Footer() {
                 Dhion.
               </h3>
               <p className="text-[14px] text-white-brand/60 leading-relaxed max-w-sm font-mori font-normal">
-                I'm, a UI/UX Designer & Frontend Developer who transforms ideas
+                I&apos;m, a UI/UX Designer &amp; Frontend Developer who transforms ideas
                 into intuitive and impactful digital experiences.
               </p>
             </div>

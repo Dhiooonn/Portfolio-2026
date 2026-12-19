@@ -7,6 +7,7 @@ import Card from "@/app/components/ui/CardPortfolio";
 import Button from "@/app/components/ui/Button";
 import { motion } from "framer-motion";
 import { urlFor } from "@/lib/sanity";
+import type { SanityImageSource } from "@sanity/image-url";
 
 interface Project {
   _id: string;
@@ -14,7 +15,7 @@ interface Project {
   slug: string;
   category?: string;
   year?: string;
-  thumbnail?: any;
+  thumbnail?: SanityImageSource;
   coverType?: string;
   videoUrl?: string;
 }
@@ -86,14 +87,14 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
       {/* Page Header */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-end mb-20">
         <div className="lg:col-span-8">
-          <Badge className="mb-6">Portfolio</Badge>
+          <Badge className="mb-6">Project</Badge>
           <h1 className="text-hero font-mori font-medium tracking-tight text-text-primary leading-[0.9] -ml-1">
             Projects.
           </h1>
         </div>
         <div className="lg:col-span-4">
           <p className="text-sm md:text-body text-text-secondary leading-relaxed lg:max-w-[340px] lg:ml-auto">
-            I'm Dhion, a UI/UX Designer & Frontend Developer who transforms
+            I&apos;m Dhion, a UI/UX Designer &amp; Frontend Developer who transforms
             ideas into intuitive and impactful digital experiences.
           </p>
         </div>
@@ -133,7 +134,7 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16 lg:gap-y-24 mb-20"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16 lg:gap-y-24 mb-20"
         >
           {paginatedProjects.map((project, idx) => {
             const projectIndex = (startIndex + idx + 1)

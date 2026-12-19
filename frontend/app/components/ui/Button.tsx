@@ -37,18 +37,18 @@ export default function Button({
   const combinedClassName = `${baseStyle} ${variantStyles[variant]} ${className}`;
 
   if (as === "a" && href) {
-    const MotionLink = motion.a as any;
+    const anchorProps = props as unknown as HTMLMotionProps<"a">;
     return (
-      <MotionLink
+      <motion.a
         href={href}
         className={combinedClassName}
         whileHover={{ scale: 1.03 }}
         whileTap={{ scale: 0.98 }}
         transition={{ type: "spring" as const, stiffness: 400, damping: 25 }}
-        {...props}
+        {...anchorProps}
       >
         {children}
-      </MotionLink>
+      </motion.a>
     );
   }
 

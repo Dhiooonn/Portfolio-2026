@@ -29,7 +29,7 @@ export default function Card({
   return (
     <a href={href} className="group block w-full">
       {/* Thumbnail */}
-      <div className="relative w-full aspect-[4/3] bg-card-bg rounded-image overflow-hidden mb-6">
+      <div className="relative w-full aspect-[4/3] bg-card-bg overflow-hidden mb-6">
         {isVideo ? (
           <video
             src={videoSrc}
@@ -45,7 +45,7 @@ export default function Card({
             src={imageSrc}
             alt={title}
             fill
-            sizes="(max-width: 768px) 100vw, 50vw"
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
           />
         ) : (

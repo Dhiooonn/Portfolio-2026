@@ -95,6 +95,64 @@ export const projectType = defineType({
       description: 'Upload 3 project photos for detail page. Recommended size: 1080 x 1350 px (Rasio Instagram Feed 4:5)',
     }),
     defineField({
+      name: 'problem',
+      title: 'Problem Section',
+      type: 'object',
+      fields: [
+        defineField({
+          name: 'title',
+          title: 'Section Title',
+          type: 'string',
+          initialValue: 'Problem',
+        }),
+        defineField({
+          name: 'description',
+          title: 'Description',
+          type: 'text',
+          rows: 6,
+        }),
+      ],
+    }),
+    defineField({
+      name: 'goals',
+      title: 'Goals Section',
+      type: 'object',
+      fields: [
+        defineField({
+          name: 'title',
+          title: 'Main Heading',
+          type: 'string',
+          initialValue: 'Goals',
+        }),
+        defineField({
+          name: 'description',
+          title: 'Description',
+          type: 'text',
+          rows: 6,
+        }),
+        defineField({
+          name: 'images',
+          title: 'Goals Photos (2 Top + 1 Bottom Wide)',
+          type: 'array',
+          of: [
+            {
+              type: 'image',
+              options: { hotspot: true },
+              fields: [
+                defineField({
+                  name: 'caption',
+                  title: 'Caption (Optional)',
+                  type: 'string',
+                }),
+              ],
+            },
+          ],
+          validation: (Rule) => Rule.max(3),
+          description: 'Upload 3 photos: 1st & 2nd appear side-by-side at top left (portrait 4:5), 3rd appears wide below them (16:9).',
+        }),
+      ],
+    }),
+    defineField({
       name: 'featured',
       title: 'Featured Project',
       type: 'boolean',

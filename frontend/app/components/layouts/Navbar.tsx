@@ -6,6 +6,7 @@ import Button from "../ui/Button";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -29,10 +30,8 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "Personal", href: isHomepage ? "#personal" : "/#personal" },
-    { name: "About Us", href: isHomepage ? "#about" : "/#about" },
-    { name: "Services", href: isHomepage ? "#services" : "/#services" },
-    { name: "Experience", href: isHomepage ? "#experience" : "/#experience" },
-    { name: "Portfolio", href: "/portfolio" },
+    { name: "Experience", href: "/experience" },
+    { name: "Project", href: "/portfolio" },
     { name: "Certificate", href: "https://drive.google.com/drive/folders/1sjV2fh0T2FdIVkg_R6__dipTwwPkNDUw?usp=sharing", external: true },
   ];
 
@@ -44,18 +43,21 @@ export default function Navbar() {
     >
       <Container className="flex items-center justify-between">
         {/* Logo */}
-        <a
-          href="#"
-          className="text-card-title font-mori font-bold tracking-tight text-text-primary"
+        <Link
+          href="/"
+          onClick={() => setMobileMenuOpen(false)}
+          className="text-card-title font-mori font-bold tracking-tight text-text-primary cursor-pointer"
         >
           Dhion<span className="text-text-secondary">.</span>
-        </a>
+        </Link>
 
         {/* Desktop Menu */}
         <nav className="hidden md:flex items-center gap-10">
           {navLinks.map((link) => {
             const isActive =
-              link.href === "/portfolio" ? pathname === "/portfolio" : false;
+              link.href === "/portfolio" || link.href === "/experience"
+                ? pathname === link.href || pathname.startsWith(`${link.href}/`)
+                : false;
             return (
               <a
                 key={link.name}
@@ -116,8 +118,9 @@ export default function Navbar() {
             <div className="px-6 py-8 flex flex-col gap-6">
               {navLinks.map((link) => {
                 const isActive =
-                  link.href === "/portfolio"
-                    ? pathname === "/portfolio"
+                  link.href === "/portfolio" || link.href === "/experience"
+                    ? pathname === link.href ||
+                      pathname.startsWith(`${link.href}/`)
                     : false;
                 return (
                   <a
